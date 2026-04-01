@@ -1,0 +1,474 @@
+<!DOCTYPE html> 
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Oscar K Shibabi</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Inter',sans-serif}
+
+:root{
+--primary:#3b82f6;
+--bg:#020617;
+--card:#0f172a;
+--text:#e2e8f0;
+--muted:#94a3b8;
+}
+
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text)}
+
+header{
+position:fixed;top:0;width:100%;z-index:1000;
+display:flex;justify-content:space-between;align-items:center;
+padding:16px 8%;
+background:rgba(2,6,23,0.9);
+backdrop-filter:blur(12px);
+}
+
+.logo{font-weight:700;font-size:20px}
+
+nav{display:flex;gap:20px}
+nav a{color:var(--muted);text-decoration:none}
+nav a:hover{color:#fff}
+
+.menu-toggle{display:none;font-size:24px;cursor:pointer}
+
+.btn{
+background:var(--primary);
+padding:10px 18px;border-radius:8px;color:#fff;text-decoration:none;
+}
+
+/* GENERAL SECTION PADDING */
+section {
+  padding: 60px 8% 40px 8%;
+}
+
+/* PROFILE SECTION */
+#profile {
+  text-align: center;
+  padding: 60px 8% 30px 8%;
+}
+
+.hero{
+min-height:100vh;
+display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;
+}
+
+.hero h1{font-size:3rem;margin-bottom:10px}
+.hero p{color:var(--muted);max-width:500px;margin-bottom:20px}
+
+.grid{
+display:grid;gap:20px;
+grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+}
+
+.card{
+background:var(--card);
+padding:20px;border-radius:16px;
+border:1px solid rgba(255,255,255,0.05);
+transition:.3s;
+}
+
+.card:hover{
+transform:translateY(-8px);
+border-color:var(--primary);
+}
+
+.contact-container {
+  display: flex;
+  gap: 40px;
+  max-width: 900px;
+  margin: auto;
+  flex-wrap: wrap;
+}
+
+.contact-form, .contact-info {
+  flex: 1;
+  min-width: 280px;
+}
+
+.contact-form input,
+.contact-form textarea {
+  width: 100%;
+  margin-bottom: 15px;
+  padding: 12px;
+  border-radius: 8px;
+  border: none;
+  background: var(--card);
+  color: var(--text);
+}
+
+.contact-form textarea {
+  resize: none;
+  height: 120px;
+}
+
+.contact-info h3 {
+  margin-bottom: 12px;
+}
+
+.contact-info p {
+  margin-bottom: 10px;
+  font-size: 14px;
+  color: var(--muted);
+}
+
+.contact-info a {
+  color: var(--primary);
+  text-decoration: none;
+}
+
+.contact-info a:hover {
+  opacity: 0.8;
+}
+
+.contact-info .contact-item {
+  display: flex;
+  align-items: center;
+  margin-bottom: 12px;
+  font-size: 14px;
+  color: var(--muted);
+}
+
+.contact-info .contact-item a {
+  color: var(--primary);
+  text-decoration: none;
+}
+
+.contact-info .contact-item a:hover {
+  opacity: 0.8;
+}
+
+.social-links {
+  display: flex;
+  gap: 15px;
+  margin-top: 10px;
+}
+
+.social-links a {
+  color: var(--text);
+  font-size: 22px;
+  transition: 0.3s;
+}
+
+.social-links a:hover {
+  color: var(--primary);
+}
+
+.profile-image-wrapper {
+  width: 160px;
+  height: 160px;
+  margin: auto;
+  border-radius: 50%;
+  overflow: hidden;
+  border: 4px solid var(--primary);
+}
+
+.profile-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.3s ease;
+}
+
+.profile-image:hover {
+  transform: scale(1.05);
+}
+
+.projects-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 25px;
+}
+
+.project-card {
+  background: var(--card);
+  border-radius: 16px;
+  overflow: hidden;
+  transition: 0.3s ease;
+  border: 1px solid rgba(255,255,255,0.05);
+}
+
+.project-card:hover {
+  transform: translateY(-8px);
+  border-color: var(--primary);
+}
+
+.project-card img {
+  width: 100%;
+  height: 180px;
+  object-fit: cover;
+}
+
+.project-content {
+  padding: 15px;
+}
+
+.project-content h3 {
+  margin-bottom: 8px;
+}
+
+.project-content p {
+  font-size: 14px;
+  color: var(--muted);
+  margin-bottom: 12px;
+}
+
+.project-links {
+  display: flex;
+  justify-content: space-between;
+}
+
+.project-links a {
+  text-decoration: none;
+  font-size: 14px;
+  color: var(--primary);
+  font-weight: 500;
+  transition: 0.3s;
+}
+
+.project-links a:hover {
+  opacity: 0.7;
+}
+
+.reveal{opacity:0;transform:translateY(40px);transition:1s}
+.reveal.active{opacity:1;transform:translateY(0)}
+
+.blog-card img{width:100%;border-radius:10px;margin-bottom:10px}
+
+.modal{
+position:fixed;top:0;left:0;width:100%;height:100%;
+background:rgba(0,0,0,0.7);
+display:none;justify-content:center;align-items:center;padding:20px;
+}
+
+.modal-content{
+background:#020617;padding:25px;border-radius:12px;max-width:700px;width:100%;
+}
+
+.close{cursor:pointer;font-size:20px;float:right}
+
+.whatsapp{
+position:fixed;bottom:20px;right:20px;
+background:#25D366;color:#fff;padding:14px 16px;border-radius:50%;font-size:20px;
+text-decoration:none;
+}
+
+footer{text-align:center;padding:20px;color:var(--muted)}
+
+/* MOBILE RESPONSIVE */
+@media(max-width:768px){
+  nav{position:absolute;top:60px;left:0;width:100%;background:#020617;flex-direction:column;display:none;padding:20px}
+  nav.active{display:flex}
+  .menu-toggle{display:block}
+  .hero h1{font-size:2.2rem}
+  #profile {padding: 40px 8% 25px 8%;}
+}
+
+@media(max-width:480px){
+  #profile {padding:30px 8% 20px 8%;}
+  .profile-image-wrapper{width:100px;height:100px;border-width:2px;}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<div class="logo">Oscar K Shibabi</div>
+<nav id="nav">
+<a href="#">Home</a>
+<a href="#services">Services</a>
+<a href="#projects">Projects</a>
+<a href="#blog">Blog</a>
+<a href="#contact">Contact</a>
+</nav>
+<a href="#contact" class="btn">Hire Me</a>
+</header>
+
+<section id="profile" class="reveal">
+  <div class="profile-image-wrapper">
+    <img src="profile.jpg" alt="Oscar K Shibabi" class="profile-image">
+  </div>
+  <h2 style="margin-top:20px;">Oscar K Shibabi</h2>
+  <p style="color:var(--muted);margin-top:5px;">Full-Stack Developer | UI/UX Designer | Web Strategist</p>
+</section>
+
+<section class="hero reveal">
+<h1>Oscar's Software Technology</h1>
+<p>I build fast, scalable and conversion-focused websites for modern businesses.</p>
+<a href="#projects" class="btn">View My Work</a>
+</section>
+
+<section id="services" class="reveal">
+<h2>Services</h2>
+<div class="grid">
+<div class="card">Website Development</div>
+<div class="card">UI/UX Design</div>
+<div class="card">Performance Optimization</div>
+</div>
+</section>
+
+<section id="projects" class="reveal">
+<h2>Projects</h2>
+<div class="projects-grid">
+
+<div class="project-card">
+<img src="https://images.unsplash.com/photo-1559028012-481c04fa702d?auto=format&fit=crop&w=800&q=80" alt="Business Website">
+<div class="project-content">
+<h3>Business Website</h3>
+<p>Modern responsive website for a local business.</p>
+<div class="project-links"></div>
+</div>
+</div>
+
+<div class="project-card">
+<img src="https://images.unsplash.com/photo-1607082348824-0a96f2a4b9da?auto=format&fit=crop&w=800&q=80" alt="E-commerce Platform">
+<div class="project-content">
+<h3>E-commerce Platform</h3>
+<p>Online store with cart and payment integration.</p>
+<div class="project-links"></div>
+</div>
+</div>
+
+<div class="project-card">
+<img src="https://images.unsplash.com/photo-1521737604893-d14cc237f11d?auto=format&fit=crop&w=800&q=80" alt="Portfolio Website">
+<div class="project-content">
+<h3>Portfolio Website</h3>
+<p>Clean personal portfolio with animations.</p>
+<div class="project-links"></div>
+</div>
+</div>
+
+</div>
+</section>
+
+<section id="blog" class="reveal">
+<h2>Blog</h2>
+<div class="grid">
+<div class="card blog-card" onclick="openPost(0)">
+<img src="why.jpeg">
+<h3>Why Every Business Needs a Website</h3>
+</div>
+<div class="card blog-card" onclick="openPost(1)">
+<img src="modern.jpeg">
+<h3>How to Build a Modern Website</h3>
+</div>
+<div class="card blog-card" onclick="openPost(2)">
+<img src="trends.jpeg">
+<h3>Top Web Trends</h3>
+</div>
+</div>
+</section>
+
+<div class="modal" id="modal">
+<div class="modal-content">
+<span class="close" onclick="closePost()">&times;</span>
+<h2 id="postTitle"></h2>
+<p id="postContent"></p>
+</div>
+</div>
+
+<section id="contact" class="reveal">
+<h2 style="text-align:center;margin-bottom:40px;">Contact Me</h2>
+
+<div class="contact-container">
+<div class="contact-form">
+<input type="text" placeholder="Your Name">
+<input type="email" placeholder="Your Email">
+<textarea placeholder="Message"></textarea>
+<button class="btn">Send Message</button>
+</div>
+
+<div class="contact-info">
+<h3>Get in Touch</h3>
+<div class="contact-item">
+<i class="fas fa-phone-alt" style="margin-right:8px;color:var(--primary)"></i>
+<a href="tel:+254711531620">+254 711 531 620</a>
+</div>
+<div class="contact-item">
+<i class="fas fa-phone-alt" style="margin-right:8px;color:var(--primary)"></i>
+<a href="tel:+254788220557">+254 788 220 557</a>
+</div>
+<div class="contact-item">
+<i class="fas fa-envelope" style="margin-right:8px;color:var(--primary)"></i>
+<a href="mailto:oskakubhula@gmail.com">oskakubhula@gmail.com</a>
+</div>
+</div>
+</div>
+</section>
+
+<a href="https://wa.me/254711531620" class="whatsapp"><i class="fab fa-whatsapp"></i></a>
+
+<section id="social" class="reveal">
+<h2>Connect With Me</h2>
+<div style="display:flex;gap:20px;flex-wrap:wrap;justify-content:center;margin-top:20px">
+
+<a href="https://www.facebook.com/share/18RMG8NDv5/" target="_blank" style="text-decoration:none">
+<div class="card" style="text-align:center;padding:20px;width:100px">
+<i class="fab fa-facebook-f" style="font-size:28px;color:#1877f2"></i>
+<p style="margin-top:8px">Facebook</p>
+</div>
+</a>
+
+<a href="https://instagram.com/oscarkshibabi/" target="_blank" style="text-decoration:none">
+<div class="card" style="text-align:center;padding:20px;width:100px">
+<i class="fab fa-instagram" style="font-size:28px;color:#e1306c"></i>
+<p style="margin-top:8px">Instagram</p>
+</div>
+</a>
+
+<a href="https://github.com/OSCARKSHIBABI/" target="_blank" style="text-decoration:none">
+<div class="card" style="text-align:center;padding:20px;width:100px">
+<i class="fab fa-github" style="font-size:28px;color:#fff"></i>
+<p style="margin-top:8px">GitHub</p>
+</div>
+</a>
+
+<a href="https://linkedin.com/in/oscar-shibabi-0690403b5" target="_blank" style="text-decoration:none">
+<div class="card" style="text-align:center;padding:20px;width:100px">
+<i class="fab fa-linkedin-in" style="font-size:28px;color:#0a66c2"></i>
+<p style="margin-top:8px">LinkedIn</p>
+</div>
+</a>
+
+</div>
+</section>
+
+<footer>
+© 2026 Oscar | oscar's software technology. All rights reserved.
+</footer>
+
+<script>
+function toggleMenu(){document.getElementById('nav').classList.toggle('active')}
+
+const posts=[
+{title:"Why Every Business Needs a Website",content:"A website builds trust, increases visibility, and drives revenue 24/7."},
+{title:"How to Build a Modern Website",content:"Focus on speed, UX, responsiveness, and conversion strategies."},
+{title:"Top Web Trends",content:"Dark UI, AI integration, speed optimization, and mobile-first design dominate."}
+];
+
+function openPost(i){
+document.getElementById('modal').style.display='flex';
+document.getElementById('postTitle').innerText=posts[i].title;
+document.getElementById('postContent').innerText=posts[i].content;
+}
+
+function closePost(){document.getElementById('modal').style.display='none'}
+
+// scroll animation
+const reveals=document.querySelectorAll('.reveal');
+window.addEventListener('scroll',()=>{
+reveals.forEach(el=>{
+const top=el.getBoundingClientRect().top;
+if(top<window.innerHeight-100){el.classList.add('active')}
+})
+})
+</script>
+
+</body>
+</html>
